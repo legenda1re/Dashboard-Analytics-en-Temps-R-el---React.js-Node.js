@@ -28,6 +28,7 @@
     "clean": "rm -rf node_modules backend/node_modules frontend/node_modules backend/dist frontend/dist"
   },
   "devDependencies": {
+    "@types/node": "^25.3.3",
     "concurrently": "^8.2.2",
     "prettier": "^3.2.5"
   },

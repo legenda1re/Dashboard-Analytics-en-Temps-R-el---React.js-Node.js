@@ -1,26 +1,51 @@
 {
   "compilerOptions": {
+    /* ── Cible & Module ───────────────────────────────────────────── */
     "target": "ES2022",
     "module": "CommonJS",
     "moduleResolution": "node",
     "lib": ["ES2022"],
+
+    /* ── Entrée / Sortie ──────────────────────────────────────────── */
     "outDir": "./dist",
     "rootDir": "./src",
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
+    "resolveJsonModule": true,
+
+    /* ── Rigueur TypeScript ───────────────────────────────────────── */
+    "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
+
+    /* ── Interopérabilité ─────────────────────────────────────────── */
+    "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
-    "types": ["node"]
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    /* ── Types globaux ────────────────────────────────────────────── */
+    "types": ["node", "vitest/globals"],
+
+    /* ── Alias de chemins (cohérent avec vitest.config.ts) ────────── */
+    "baseUrl": "./src",
+    "paths": {
+      "@/*": ["./*"]
+    }
   },
-  "include": ["src/**/*", "prisma/**/*.ts"],
-  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"]
+
+  "include": [
+    "src/**/*",
+    "prisma/**/*.ts"
+  ],
+
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
 }

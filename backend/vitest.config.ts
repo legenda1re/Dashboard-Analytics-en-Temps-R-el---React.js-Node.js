@@ -6,7 +6,7 @@ export default defineConfig({
     // Environnement Node.js pour le backend
     environment: 'node',
 
-    // Activer les globals (describe, it, expect) sans import
+    // Activer les globals (describe, it, expect) sans import explicite
     globals: true,
 
     // Dossiers de tests
@@ -19,7 +19,7 @@ export default defineConfig({
       reporter: ['text', 'json', 'html'],
       include: ['src/**/*.ts'],
       exclude: [
-        'src/server.ts',       // point d'entrée
+        'src/server.ts',        // point d'entrée
         'src/**/*.test.ts',
         'src/**/*.spec.ts',
         'src/types/**',
@@ -39,18 +39,14 @@ export default defineConfig({
     // Fichier de setup global (mock DB, variables d'env, etc.)
     setupFiles: ['src/tests/setup.ts'],
 
-    // Résolution des alias de chemins
-    alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
-
-    // Affichage
+    // Affichage détaillé
     reporters: ['verbose'],
 
     // Isolation entre fichiers de test
     isolate: true,
   },
 
+  // Résolution des alias de chemins (niveau racine — partagé avec Vite et Vitest)
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

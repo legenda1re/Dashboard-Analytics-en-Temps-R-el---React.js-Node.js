@@ -1,4 +1,53 @@
 {
+  /* ─────────────────────────────────────────────────────────────────
+     tsconfig.build.json
+     Config TypeScript dédiée à la compilation PRODUCTION
+     Usage : tsc -p tsconfig.build.json
+     Hérite de tsconfig.json et surcharge uniquement ce qui diffère
+     en build (exclusion des tests, pas de declarationMap, etc.)
+  ───────────────────────────────────────────────────────────────── */
+
   "extends": "./tsconfig.json",
-  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts", "prisma/seed.ts"]
+
+  "compilerOptions": {
+    /* ── Sortie production ────────────────────────────────────────── */
+    "outDir": "./dist",
+    "rootDir": "./src",
+
+    /* ── Désactivé en production (inutile dans le bundle final) ───── */
+    "declarationMap": false,  // les .d.ts.map ne sont pas nécessaires en prod
+    "sourceMap": false,        // pas de source maps exposées en production
+
+    /* ── Déclarations typées conservées (pour les consumers du pkg) ─ */
+    "declaration": true,
+
+    /* ── Optimisations build ──────────────────────────────────────── */
+    "removeComments": true,    // supprime tous les commentaires du JS généré
+    "noEmitOnError": true,     // stoppe la compilation si une erreur TS existe
+
+    /* ── Rigueur maximale en production ──────────────────────────── */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+
+    /* ── Types : on retire vitest/globals (inutile en prod) ────────── */
+    "types": ["node"]
+  },
+
+  "include": [
+    "src/**/*",
+    "prisma/**/*.ts"
+  ],
+
+  /* ── Exclusions production (tests + configs de dev) ─────────────── */
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.spec.ts",
+    "src/tests/**",
+    "vitest.config.ts"
+  ]
 }
